@@ -1,1 +1,5 @@
-Welcome to the channel-executor wiki!
+Let's see if we can't make async channels just a little bit faster. We're going to assume a server environment, with a pipeline architecture. Essentially, each element in the pipeline receives data from one or more channels, transforms it and sends it to the next element in the pipeline. Then there are lanes, which are concurrent pipelines.
+
+To add some concreteness to this, let's consider an audio bridge and a single conference. It is going to have a number of connections delivering audio into a head which receives audio packets from the network, performs some transformation and delivers into a mixer. The mixer then delivers into a tail which sends the audio packet out to the network. Each connection represents a new lane, and in this model, there are 3 elements in the pipeline. In reality there are likely several elements before the mixer.
+
+As an experiment, we'll model this as pipeline_count, lane_count, and message_count to determine the relative performance of various implementations of the channel. We assume a bounded channel, otherwise the server would start swapping or worse run out of memory -- neither of which are desirable for a near-realtime server.
